@@ -1,0 +1,26 @@
+ác thay đổi đã thực hiện
+1. Thêm state rejectedVips (dòng 20)
+- Lưu danh sách VIP đã bị từ chối cho từng giải
+- Cấu trúc: { nhat: [], nhi: [], ba: [], tu: [] }
+2. Cập nhật logic spin() (dòng 103-139)
+- Kiểm tra VIP có trong rejectedVips[currentPrize] không
+- Chỉ ưu tiên VIP nếu:
+- Có VIP phù hợp với giải
+- Chưa trúng giải đó
+- Chưa bị từ chối (không có trong rejectedVips)
+3. Cập nhật handleReplay() (dòng 170-195)
+- Khi nhấn "Quay lại":
+- Kiểm tra tempWinner có phải VIP của giải hiện tại
+- Nếu là VIP, thêm vào rejectedVips[currentPrize]
+- Tránh trùng lặp (kiểm tra trước khi thêm)
+Cách hoạt động
+
+
+Lần quay đầu: VIP được ưu tiên và xuất hiện trong modal.
+Nếu nhấn "Quay lại": VIP được thêm vào rejectedVips, lần quay sau sẽ bỏ qua VIP này.
+Lần quay tiếp theo: Logic VIP bỏ qua các VIP đã bị từ chối, chọn người khác.
+Khi chuyển giải: Mỗi giải có danh sách rejectedVips riêng, không ảnh hưởng lẫn nhau.
+Lưu ý
+VIP vẫn có thể trúng giải khác (chỉ bị từ chối cho giải hiện tại).
+So sánh VIP bằng reference hoặc name + congty để tránh trùng lặp.
+Mỗi giải có danh sách rejectedVips độc lập.
